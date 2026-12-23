@@ -1,0 +1,1150 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bible Notes and Devotion</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234a2310'/%3E%3Crect x='11' y='9' width='42' height='46' rx='4' fill='%236b3718' stroke='%23d4a017' stroke-width='2.5'/%3E%3Cpath d='M32 18v24M22 28h20' stroke='%23f5e6b8' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M42 55v7l5-4 5 4v-7' fill='%23a62639'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:#f3e9d2;color:#2a1a0a;padding-bottom:84px}
+header{background:#3b2a1a;color:#f5e6b8;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:60;min-height:70px}
+.bible-icon{width:46px;height:46px;background:linear-gradient(145deg,#6b3718,#3d1d0c);border-radius:10px;display:flex;align-items:center;justify-content:center;border:2px solid #d4a017;flex-shrink:0;box-shadow:inset 0 1px 1px rgba(255,255,255,.25)}
+.shield-dot{width:10px;height:10px;border-radius:50%;background:#39b56a;display:inline-block;margin-right:6px}
+.partner-btn{background:transparent;border:1px solid rgba(245,230,184,.45);color:#f5e6b8;border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.tabs{display:flex;gap:8px;padding:10px 14px;overflow-x:auto;background:#fff8e7;position:sticky;top:70px;z-index:50}
+.tab{padding:8px 14px;border-radius:20px;background:#eee;color:#2a1a0a;white-space:nowrap;cursor:pointer;font-size:13px;border:none;font-family:inherit}
+.tab.active{background:#6b4226;color:#fff}
+.shelf-label{padding:14px 16px 4px;font-weight:bold}
+
+/* Wooden bookshelf styling */
+.shelf{display:flex;gap:14px;padding:10px 18px 2px;overflow-x:auto;align-items:flex-end;min-height:155px;background:rgba(42,26,10,.05);border-radius:6px 6px 0 0;scrollbar-width:thin}
+.shelf::-webkit-scrollbar{height:6px}
+.shelf::-webkit-scrollbar-thumb{background:rgba(107,66,38,.4);border-radius:3px}
+.wood{position:relative;height:20px;background:linear-gradient(to bottom,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 20%),linear-gradient(to right,rgba(0,0,0,.15) 0%,rgba(255,255,255,.05) 50%,rgba(0,0,0,.15) 100%),linear-gradient(to bottom,#9d683a 0%,#6d4220 25%,#4e2b12 75%,#341a08 100%);margin:0 6px 18px;border-radius:3px 3px 6px 6px;border-top:2px solid #b8854c;border-bottom:2px solid #221004;box-shadow:inset 0 1px 1px rgba(255,255,255,.25),0 4px 10px rgba(0,0,0,.35),0 8px 16px rgba(0,0,0,.2)}
+.wood::after{content:'';position:absolute;left:0;right:0;top:5px;height:3px;background:rgba(0,0,0,.25);border-bottom:1px solid rgba(255,255,255,.08)}
+
+.book{width:80px;height:142px;border-radius:3px 7px 7px 3px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:12px 6px;color:#fff;cursor:pointer;flex-shrink:0;position:relative;background-image:linear-gradient(to right,rgba(255,255,255,.18) 0%,rgba(255,255,255,.22) 6%,rgba(0,0,0,.15) 12%,rgba(255,255,255,.05) 20%,rgba(255,255,255,0) 80%,rgba(0,0,0,.25) 98%,rgba(0,0,0,.4) 100%);box-shadow:3px 2px 6px rgba(0,0,0,.4),inset 1px 1px 0 rgba(255,255,255,.2);border:none;font-family:inherit;transition:transform .15s ease,box-shadow .15s ease}
+.book:hover{transform:translateY(-4px) scale(1.02);box-shadow:4px 6px 12px rgba(0,0,0,.45),inset 1px 1px 0 rgba(255,255,255,.3)}
+.book::before{content:'';position:absolute;top:10px;bottom:10px;left:3px;width:1px;background:rgba(212,160,23,.45);box-shadow:1px 0 0 rgba(255,255,255,.1)}
+.book b{font-size:11px;letter-spacing:.5px;text-transform:uppercase;font-weight:bold;line-height:1.25;text-shadow:1px 1px 2px rgba(0,0,0,.5)}
+.book small{font-size:9px;opacity:.88;font-style:italic;display:block;margin-top:2px}
+
+.notebook-book{width:92px;height:150px;background:#fff;background-image:repeating-linear-gradient(#fff 0 22px,#cce 22px 23px);border-left:6px solid #d94f6a;border-radius:4px 10px 10px 4px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#333;cursor:pointer;box-shadow:3px 3px 0 rgba(0,0,0,.2);flex-shrink:0;border-top:none;border-right:none;border-bottom:none;font-family:inherit}
+.card{background:#fff;border-radius:14px;padding:14px;margin:10px 16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.btn{width:100%;padding:11px;border:none;border-radius:10px;background:#6b4226;color:#fff;font-weight:bold;margin-top:8px;cursor:pointer;font-family:inherit}
+.btn-pink{background:#d94f6a}.btn-green{background:#1a6b4a}.btn-muted{background:#555}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #ccc;font-family:inherit;background:#fff;color:#2a1a0a}
+textarea{height:90px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.window{background:#fff;border-radius:14px;padding:14px;border-top:4px solid #b8860b;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.tag{display:inline-block;background:#fff0c2;color:#2a1a0a;padding:3px 8px;border-radius:10px;font-size:11px;margin:2px;cursor:pointer;border:none;font-family:inherit}
+.tag-pink{background:#ffd6de}
+.float-bubble{position:fixed;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:100;cursor:pointer;border:none}
+.float-window{position:fixed;width:88%;max-height:62%;bottom:85px;left:50%;transform:translateX(-50%);background:#fff;border-radius:16px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);z-index:101;display:none;overflow-y:auto}
+.float-window.open{display:block}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#3b2a1a;color:#f5e6b8;display:flex;justify-content:space-around;padding:10px 6px;font-size:12px;text-align:center;z-index:70}
+.bottom button{background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:4px 8px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:200}
+.modal-backdrop.open{display:flex}
+.modal-card{background:#fff;color:#2a1a0a;border-radius:16px;padding:18px;max-width:460px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.notice{background:#fff6d6;border-left:4px solid #b8860b;padding:10px 12px;border-radius:8px;font-size:13px;margin:8px 0}
+body.anime{background:#e6f7ff}
+body.pink{background:#fff0f5}
+body.dark{background:#121212;color:#f5f5f5}
+body.dark .tabs{background:#1b1b1b}
+body.dark .tab{background:#2b2b2b;color:#f5f5f5}
+body.dark .tab.active{background:#9c6638;color:#fff}
+body.dark .card,body.dark .window,body.dark .float-window,body.dark .modal-card{background:#1e1e1e;color:#f5f5f5}
+body.dark .notice{background:#2c2514;color:#f5e6b8}
+body.dark input,body.dark select,body.dark textarea{background:#2a2a2a;color:#f5f5f5;border-color:#444}
+@media(max-width:600px){.filters{grid-template-columns:1fr}}
+@media(max-width:768px){.split{display:block}.window{margin-bottom:10px}}
+@media(min-width:769px){.float-bubble,.float-window{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bible-icon" aria-hidden="true">
+    <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+      <rect x="12" y="8" width="40" height="48" rx="4" fill="#7a3e1d" stroke="#f5e6b8" stroke-width="2.5"/>
+      <path d="M32 18v24M22 28h20" stroke="#f5e6b8" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M42 56v6l4-3 4 3v-6" fill="#d94f6a"/>
+    </svg>
+  </div>
+  <div>
+    <div style="font-size:17px;font-weight:bold;line-height:1.1">Bible Notes and Devotion</div>
+    <small><span class="shield-dot" title="Always-on discreet guard"></span>Library • Notebook • Guarded</small>
+  </div>
+  <div style="margin-left:auto;display:flex;gap:6px;align-items:center">
+    <button type="button" class="partner-btn" id="openPartnerBtn" title="Accountability Partner Panel">🔒 Partner</button>
+    <select id="themeSelect" aria-label="Theme" style="width:108px;padding:6px;">
+      <option value="classy">Classy</option>
+      <option value="anime">Anime</option>
+      <option value="pink">Pinkish / Girly</option>
+      <option value="dark">Dark Night</option>
+    </select>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <button class="tab active" id="t-home" data-page="home">🏠 Home Shelf</button>
+  <button class="tab" id="t-bookstore" data-page="bookstore">🛒 Bookstore</button>
+  <button class="tab" id="t-notebook" data-page="notebook">📓 Notebook</button>
+  <button class="tab" id="t-reader" data-page="reader">📖 Reader</button>
+  <button class="tab" id="t-scholar" data-page="scholar">🎓 Scholar</button>
+</nav>
+
+<main id="page-home">
+  <div class="shelf-label">SHELF 1 -- MY BIBLES</div>
+  <div class="shelf" id="shelfBibles"></div>
+  <div class="wood"></div>
+
+  <div class="shelf-label">SHELF 2 -- SYSTEM &amp; NOTEBOOK</div>
+  <div class="shelf">
+    <button class="book" style="background-color:#0f3d2e;height:160px;border:2px solid gold" data-open="NIV - System - John 1:1">
+      <b>⭐ NIV</b><small>SYSTEM</small><small>Main Bible</small>
+    </button>
+    <button class="notebook-book" data-page="notebook">
+      <b style="background:#d94f6a;color:#fff;padding:4px 6px;border-radius:6px;font-size:11px">MY NOTEBOOK</b>
+      <small style="margin-top:8px">Tap to Write</small>
+      <small id="noteCount">0 notes linked</small>
+    </button>
+  </div>
+  <div class="wood"></div>
+
+  <div class="shelf-label">SHELF 3 -- STUDY BOOKS</div>
+  <div class="shelf">
+    <button class="book" style="background-color:#2a4a6b;height:125px" data-open="Strong's Lexicon G3056"><b>STRONG'S</b><small>Lexicon</small></button>
+    <button class="book" style="background-color:#8b7a4a;height:145px;color:#2a2a2a" data-open="Codex Sinaiticus"><b>CODEX</b><small>Manuscript</small></button>
+    <button class="book" style="background-color:#5a3a1a;height:130px" data-open="Easton's Dictionary"><b>EASTON'S</b><small>Dictionary</small></button>
+  </div>
+  <div class="wood"></div>
+
+  <div class="card">
+    <b>✨ Daily Devotion</b>
+    <p>"In the beginning was the Word, and the Word was with God, and the Word was God. -- John 1:1"</p>
+    <button class="btn btn-green" data-page="notebook">📓 Write a Devotion Note</button>
+    <button class="btn btn-muted" type="button" id="replayTutorialBtn">📘 Replay Opening Tutorial</button>
+  </div>
+</main>
+
+<section id="page-bookstore" style="display:none;padding:4px 0">
+  <div class="card">
+    <b>🛒 Public-Domain &amp; Research Search</b>
+    <p style="font-size:13px">Searches public-domain archives for Bibles, languages, lexicons, manuscripts, and papers. Copyrighted items show permission email + store link.</p>
+    <input id="searchStore" placeholder="Search Bible, verse (John 1:1), Japanese, lexicon, manuscript, paper...">
+    <div class="filters">
+      <select id="filterType" aria-label="Resource Type">
+        <option value="all">All Resources</option>
+        <option value="bible">Bibles</option>
+        <option value="lexicon">Lexicons &amp; Dictionaries</option>
+        <option value="manuscript">Manuscripts</option>
+        <option value="paper">Research Papers</option>
+      </select>
+      <input id="filterLang" placeholder="Language (optional, e.g. jpn, lat, eng)">
+    </div>
+  </div>
+  <div id="storeList"></div>
+</section>
+
+<section id="page-notebook" style="display:none;padding:4px 0">
+  <div class="card">
+    <b>📓 My Notebook</b><br><br>
+    <label for="noteDesign">Notebook Design:</label>
+    <select id="noteDesign">
+      <option value="simple">Simple - White</option>
+      <option value="parchment">Parchment - Old</option>
+      <option value="pink">Pinkish / Girly</option>
+      <option value="anime">Anime - Sakura</option>
+    </select>
+    <div id="notePaper" style="background:#fff;color:#2a1a0a;padding:12px;border-radius:12px;margin-top:10px">
+      <label for="linkBook">Link this note to:</label>
+      <select id="linkBook">
+        <option>KJV - John 1:1</option>
+        <option>NIV System - John 1:1</option>
+        <option>Strong's Lexicon G3056</option>
+        <option>Matthew Henry - John 1:1</option>
+      </select>
+      <textarea id="noteText" placeholder="Write your note here..."></textarea>
+      <button class="btn" id="saveNoteBtn">Save Note &amp; Link</button>
+    </div>
+  </div>
+  <div id="notesList"></div>
+</section>
+
+<section id="page-reader" style="display:none">
+  <div class="card">
+    <b id="readerTitle">📖 Reader - John 1:1</b><br>
+    <small>Desktop: Split Screen • Phone: Use Floating Bubbles ↓</small>
+  </div>
+  <div class="split">
+    <div class="window">
+      <b>📖 KJV - John 1:1</b>
+      <p>In the beginning was the Word, and the Word was with God, and the Word was God.</p>
+      <button class="tag" data-page="scholar">🔍 Logos G3056</button>
+      <button class="tag tag-pink" data-page="notebook">📓 My Note</button>
+    </div>
+    <div class="window">
+      <b>⭐ NIV System - John 1:1</b>
+      <p>In the beginning was the Word, and the Word was with God, and the Word was God.</p>
+      <small style="opacity:.7">System Bible - Compare with KJV</small>
+    </div>
+    <div class="window">
+      <b>📚 Lexicon + Manuscript</b>
+      <p><b>Logos (G3056)</b> - λόγος - Word, Reason, Speech</p>
+      <p>Codex Sinaiticus: Same word λόγος in John 1:1.</p>
+    </div>
+    <div class="window" style="border-top-color:#d94f6a">
+      <b>📓 Linked Notebook</b>
+      <textarea id="readerNoteInput" placeholder="Quick note for John 1:1..."></textarea>
+      <button class="btn btn-pink" id="saveReaderNoteBtn">Save to Notebook</button>
+    </div>
+  </div>
+</section>
+
+<section id="page-scholar" style="display:none;padding:4px 0">
+  <div class="card">
+    <b>🎓 Scholar Mode</b>
+    <p style="font-size:13px">Hermeneutics &amp; Theology - Same verse, deeper tools.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" style="width:auto" data-scholar="Interlinear Greek: Ἐν ἀρχῇ ἦν ὁ λόγος">Interlinear Greek</button>
+      <button class="btn" style="width:auto;background:#2a4a6b" data-scholar="Lexicon: Logos (G3056) -- word, account, reason.">Lexicon</button>
+      <button class="btn" style="width:auto;background:#8b7a4a" data-scholar="Manuscripts: Sinaiticus and Vaticanus both preserve λόγος in John 1:1.">Manuscripts</button>
+    </div>
+    <p id="scholarOutput" style="margin-top:12px;font-size:14px"></p>
+  </div>
+  <div class="card">
+    <b>Hermeneutics - John 1:1</b>
+    <p><b>Author:</b> John • <b>Audience:</b> 1st-century Jews &amp; Greeks • <b>Genre:</b> Gospel<br>
+    <b>Context:</b> Logos connects creation speech (Gen 1) with philosophical divine reason.</p>
+  </div>
+</section>
+
+<button class="float-bubble" style="background:#d94f6a;right:16px;top:240px" data-float="fNote" aria-label="Floating notebook">📓</button>
+<button class="float-bubble" style="background:#2a4a6b;right:16px;top:310px" data-float="fLex" aria-label="Floating lexicon">🔍</button>
+<button class="float-bubble" style="background:#b8860b;right:16px;top:380px" data-float="fCom" aria-label="Floating commentary">💬</button>
+
+<div class="float-window" id="fNote">
+  <b>📓 Notebook - Linked to John 1:1</b>
+  <textarea id="floatNoteInput" style="margin-top:8px" placeholder="Write a quick reflection..."></textarea>
+  <button class="btn btn-pink" id="saveFloatNoteBtn">Save &amp; Minimize</button>
+</div>
+<div class="float-window" id="fLex">
+  <b>🔍 Logos G3056</b>
+  <p>Greek: λόγος - Word, Reason, Speech. Used ~330x in the NT.</p>
+  <button class="btn" data-close-float="fLex">Minimize</button>
+</div>
+<div class="float-window" id="fCom">
+  <b>💬 Matthew Henry - John 1:1</b>
+  <p>Christ is the eternal Word, who was with God before creation.</p>
+  <button class="btn" data-close-float="fCom">Minimize</button>
+</div>
+
+<div class="bottom">
+  <button data-page="home">🏠<br>Home</button>
+  <button data-page="bookstore">🛒<br>Bookstore</button>
+  <button data-page="notebook">📓<br>Notebook</button>
+  <button data-page="reader">📖<br>Reader</button>
+  <button data-page="scholar">🎓<br>Scholar</button>
+</div>
+
+<!-- Opening Tutorial Modal -->
+<div class="modal-backdrop" id="tutorialModal" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
+  <div class="modal-card">
+    <h3 id="tutTitle" style="margin-top:0">Welcome &amp; Accountability Setup</h3>
+    <div id="tutStepBody"></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button type="button" class="btn btn-muted" id="tutPrevBtn" style="margin-top:0">Back</button>
+      <button type="button" class="btn btn-green" id="tutNextBtn" style="margin-top:0">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- Accountability Partner Modal -->
+<div class="modal-backdrop" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerTitle">
+  <div class="modal-card">
+    <h3 id="partnerTitle" style="margin-top:0">🔒 Accountability Partner Console</h3>
+    <div class="notice">
+      <b>Guard Status: ALWAYS ON (No Off Switch).</b> Adult-content and gambling terms/links are filtered discreetly across search and notes. Browser-only HTML cannot block OS/DNS traffic outside this app.
+    </div>
+    <div id="partnerLockedView">
+      <p style="font-size:13px">Enter your accountability partner's passphrase to inspect pairing details, review recent guard alerts, or export an accountability report.</p>
+      <label for="partnerUnlockInput">Partner Passphrase</label>
+      <input type="password" id="partnerUnlockInput" placeholder="Enter partner passphrase">
+      <button type="button" class="btn" id="partnerUnlockBtn">Unlock Partner Console</button>
+      <p id="partnerMsg" style="font-size:12px;color:#b8324a"></p>
+    </div>
+    <div id="partnerUnlockedView" style="display:none">
+      <p style="font-size:13px"><b>Paired Partner:</b> <span id="partnerNameDisplay">Not set</span></p>
+      <label for="partnerEmailInput">Partner Email (for reports)</label>
+      <input id="partnerEmailInput" placeholder="partner@example.com">
+      <label for="newPartnerCodeInput" style="margin-top:8px;display:block">Rotate Partner Passphrase (optional)</label>
+      <input type="password" id="newPartnerCodeInput" placeholder="New passphrase (6+ chars)">
+      <button type="button" class="btn btn-green" id="savePartnerSettingsBtn">Save Partner Details</button>
+      <button type="button" class="btn" id="exportReportBtn">Export Accountability Report (.txt)</button>
+      <div style="margin-top:12px">
+        <b>Recent Discreet Guard Alerts</b>
+        <div id="guardLogList" style="font-size:12px;margin-top:6px"></div>
+      </div>
+      <button type="button" class="btn btn-muted" id="lockPartnerBtn">Lock Console</button>
+    </div>
+    <button type="button" class="btn btn-muted" id="closePartnerBtn">Close</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DOWNLOADS_KEY = "bnd_downloaded_ids";
+  const NOTES_KEY = "bnd_notes";
+  const THEME_KEY = "bnd_theme";
+  const PARTNER_KEY = "bnd_partner_cfg";
+  const GUARD_LOG_KEY = "bnd_guard_logs";
+  const COPYRIGHT_URL = "copyrighted.json";
+
+  const BLOCKED_PATTERNS = [
+    /\b(porn|xxx|nsfw|onlyfans|hentai|erotica|camgirl|sex\s*chat|nude\s*video)\b/i,
+    /\b(casino|sportsbook|betting\s*odds|slot\s*machine|poker\s*online|roulette|jackpot|parlay|bookmaker|draftkings|fanduel|1xbet|bet365)\b/i,
+    /(pornhub|xvideos|xnxx|redtube|xhamster|betway|stake\.com|draftkings|fanduel)/i
+  ];
+
+  const shelfBibles = [
+    { id: "kjv", title: "KJV Bible", shelfLabel: "KJV", sub: "English", color: "#1a1a1a", h: 150 },
+    { id: "ang-biblia", title: "Ang Biblia 1905", shelfLabel: "ANG BIBLIA", sub: "Tagalog", color: "#7a1f1f", h: 135 },
+    { id: "web", title: "WEB Bible", shelfLabel: "WEB", sub: "English", color: "#4a2a6b", h: 140 }
+  ];
+
+  const fallbackCopyrighted = [
+    {
+      match: ["niv", "new international version"],
+      title: "NIV Bible",
+      lang: "English",
+      permissionEmail: "permissions@zondervan.com",
+      buyUrl: "https://www.biblica.com/bible/niv"
+    },
+    {
+      match: ["esv", "english standard version"],
+      title: "ESV Study Bible",
+      lang: "English",
+      permissionEmail: "permissions@crossway.org",
+      buyUrl: "https://www.crossway.org/"
+    }
+  ];
+
+  function safeGet(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch { return fallback; }
+  }
+  function safeSet(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+  }
+
+  async function sha256Hex(text) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  let copyrightedRegistry = fallbackCopyrighted;
+  let downloadedIds = new Set(safeGet(DOWNLOADS_KEY, ["kjv", "ang-biblia"]));
+  let notes = safeGet(NOTES_KEY, []);
+  let partnerCfg = safeGet(PARTNER_KEY, null);
+  let guardLogs = safeGet(GUARD_LOG_KEY, []);
+  let partnerUnlocked = false;
+  let searchTimer = null;
+  let tutStep = 0;
+
+  function isBlocked(input) {
+    return BLOCKED_PATTERNS.some(re => re.test(String(input || "")));
+  }
+
+  function recordGuardAlert(context, summary) {
+    guardLogs.unshift({
+      at: new Date().toLocaleString(),
+      context,
+      summary: String(summary || "").slice(0, 60)
+    });
+    guardLogs = guardLogs.slice(0, 40);
+    safeSet(GUARD_LOG_KEY, guardLogs);
+  }
+
+  function showPage(p) {
+    ["home", "bookstore", "notebook", "reader", "scholar"].forEach(x => {
+      document.getElementById("page-" + x).style.display = x === p ? "block" : "none";
+    });
+    document.querySelectorAll(".tab").forEach(el => el.classList.toggle("active", el.id === "t-" + p));
+  }
+
+  function openReader(title) {
+    if (isBlocked(title)) {
+      recordGuardAlert("Reader", title);
+      alert("This item is filtered by your discreet accountability guard.");
+      return;
+    }
+    document.getElementById("readerTitle").textContent = "📖 Reader - " + title;
+    showPage("reader");
+  }
+
+  function renderShelfBibles() {
+    const container = document.getElementById("shelfBibles");
+    container.innerHTML = "";
+    shelfBibles.forEach(b => {
+      const isSaved = downloadedIds.has(b.id);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "book";
+      btn.style.backgroundColor = b.color;
+      btn.style.height = b.h + "px";
+      btn.innerHTML = `<b>${b.shelfLabel}</b><small>${b.sub}</small><small>${isSaved ? "✅ Saved" : "Shelf"}</small>`;
+      btn.addEventListener("click", () => openReader(b.title));
+      container.appendChild(btn);
+    });
+  }
+
+  function addNote(text, book) {
+    const clean = (text || "").trim();
+    if (!clean) return;
+    if (isBlocked(clean) || isBlocked(book)) {
+      recordGuardAlert("Notebook", clean);
+      alert("Note blocked by the always-on accountability guard.");
+      return;
+    }
+    notes.unshift({ text: clean, book, date: new Date().toLocaleString() });
+    safeSet(NOTES_KEY, notes);
+    renderNotes();
+  }
+
+  function renderNotes() {
+    const list = document.getElementById("notesList");
+    list.innerHTML = "";
+    notes.filter(n => !isBlocked(n.text) && !isBlocked(n.book)).forEach(n => {
+      const card = document.createElement("div");
+      card.className = "card";
+      const b = document.createElement("b");
+      b.textContent = "Linked to: " + n.book;
+      const p = document.createElement("p");
+      p.textContent = n.text;
+      const small = document.createElement("small");
+      small.textContent = n.date;
+      card.append(b, p, small);
+      list.appendChild(card);
+    });
+    document.getElementById("noteCount").textContent = notes.length + " notes linked";
+  }
+
+  async function loadCopyrightRegistry() {
+    try {
+      const res = await fetch(COPYRIGHT_URL, { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data) && data.length) copyrightedRegistry = data;
+    } catch {}
+  }
+
+  function findCopyrightMatch(query) {
+    const q = (query || "").trim().toLowerCase();
+    if (!q) return null;
+    return copyrightedRegistry.find(entry =>
+      (entry.match || []).some(alias => q.includes(alias.toLowerCase()) || alias.toLowerCase().includes(q))
+    ) || null;
+  }
+
+  function buildPermissionMailto(item) {
+    const to = encodeURIComponent(item.permissionEmail || "");
+    const subject = encodeURIComponent(`Permission Request: ${item.title}`);
+    const body = encodeURIComponent(
+      `Hello Permissions Team,\n\nI would like to request permission to use "${item.title}" (${item.lang || "various"}) for personal study in Bible Notes and Devotion.\n\nThank you.`
+    );
+    return `mailto:${to}?subject=${subject}&body=${body}`;
+  }
+
+  function normalizeField(val, fallback = "") {
+    if (Array.isArray(val)) return val.join(", ");
+    return val || fallback;
+  }
+
+  function buildTypeClause(type) {
+    switch (type) {
+      case "bible": return '(bible OR scripture OR testament OR evangelium OR "ang biblia")';
+      case "lexicon": return "(lexicon OR dictionary OR concordance OR strongs OR greek OR hebrew)";
+      case "manuscript": return "(manuscript OR codex OR papyrus OR sinaiticus OR vaticanus)";
+      case "paper": return '(journal OR "research paper" OR theology OR hermeneutics OR exegesis)';
+      default: return "(bible OR lexicon OR manuscript OR theology)";
+    }
+  }
+
+  async function searchInternetArchivePublicDomain(query, language = "", type = "all") {
+    const cleaned = (query || "").replace(/"/g, "").trim();
+    const parts = [cleaned ? `(${cleaned})` : buildTypeClause(type)];
+    if (type !== "all" && cleaned) parts.push(buildTypeClause(type));
+    if (language.trim()) parts.push(`language:("${language.trim().replace(/"/g, "")}")`);
+    parts.push("mediatype:(texts)", "licenseurl:(*publicdomain* OR *pdm* OR *cc0*)");
+
+    const params = new URLSearchParams({
+      q: parts.join(" AND "),
+      fl: "identifier,title,creator,date,language,licenseurl",
+      rows: "15",
+      page: "1",
+      output: "json"
+    });
+    const res = await fetch(`https://archive.org/advancedsearch.php?${params.toString()}`);
+    if (!res.ok) throw new Error(`Archive search failed (${res.status})`);
+    const data = await res.json();
+    return (data?.response?.docs || [])
+      .map(doc => ({
+        id: doc.identifier,
+        title: normalizeField(doc.title, doc.identifier),
+        creator: normalizeField(doc.creator, "Public Domain"),
+        year: normalizeField(doc.date, ""),
+        lang: normalizeField(doc.language, ""),
+        detailsUrl: `https://archive.org/details/${encodeURIComponent(doc.identifier)}`,
+        downloadUrl: `https://archive.org/download/${encodeURIComponent(doc.identifier)}`
+      }))
+      .filter(item => !isBlocked(`${item.title} ${item.creator} ${item.detailsUrl}`));
+  }
+
+  async function tryFetchVerse(query) {
+    const passage = (query || "").trim();
+    if (!/^[1-3]?\s*[a-zA-Z]+\s+\d+(:\d+(-\d+)?)?$/.test(passage)) return null;
+    try {
+      const res = await fetch(`https://bible-api.com/${encodeURIComponent(passage)}?translation=web`);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!data?.text) return null;
+      return { reference: data.reference, translation: data.translation_name || "WEB", text: data.text.trim() };
+    } catch { return null; }
+  }
+
+  function renderCopyrightCard(container, item) {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.style.border = "2px solid #ffcc00";
+    const title = document.createElement("b");
+    title.textContent = `${item.title} • Copyrighted`;
+    const mail = document.createElement("a");
+    mail.href = buildPermissionMailto(item);
+    mail.textContent = "Send Email for Permission";
+    mail.style.cssText = "display:block;text-align:center;background:#333;color:#fff;padding:10px;border-radius:10px;text-decoration:none;margin-top:8px";
+    card.append(title, mail);
+    if (item.buyUrl) {
+      const buy = document.createElement("a");
+      buy.href = item.buyUrl;
+      buy.target = "_blank";
+      buy.rel = "noopener noreferrer";
+      buy.textContent = "Buy Official Copy";
+      buy.style.cssText = "display:block;text-align:center;padding:8px;border:1px solid #ccc;border-radius:10px;text-decoration:none;color:inherit;margin-top:6px";
+      card.appendChild(buy);
+    }
+    container.appendChild(card);
+  }
+
+  function renderArchiveCard(container, item) {
+    const card = document.createElement("div");
+    card.className = "card";
+    const title = document.createElement("b");
+    title.textContent = `${item.title} • Public Domain`;
+    const meta = document.createElement("div");
+    meta.innerHTML = `<small>${[item.creator, item.year, item.lang].filter(Boolean).join(" • ")}</small>`;
+    const dl = document.createElement("a");
+    dl.href = item.downloadUrl;
+    dl.target = "_blank";
+    dl.rel = "noopener noreferrer";
+    dl.className = "btn";
+    dl.style.cssText = "display:block;text-align:center;text-decoration:none";
+    dl.textContent = downloadedIds.has(item.id) ? "Download (Saved)" : "Download";
+    dl.addEventListener("click", () => {
+      downloadedIds.add(item.id);
+      safeSet(DOWNLOADS_KEY, [...downloadedIds]);
+      dl.textContent = "Download (Saved)";
+    });
+    const view = document.createElement("a");
+    view.href = item.detailsUrl;
+    view.target = "_blank";
+    view.rel = "noopener noreferrer";
+    view.textContent = "View Archive Record";
+    view.style.cssText = "display:block;text-align:center;padding:8px;border:1px solid #ccc;border-radius:10px;text-decoration:none;color:inherit;margin-top:6px";
+    card.append(title, meta, dl, view);
+    container.appendChild(card);
+  }
+
+  async function runPublicDomainSearch() {
+    const container = document.getElementById("storeList");
+    if (!container) return;
+    const query = (document.getElementById("searchStore")?.value || "").trim();
+    const language = (document.getElementById("filterLang")?.value || "").trim();
+    const type = document.getElementById("filterType")?.value || "all";
+
+    if (isBlocked(query) || isBlocked(language)) {
+      recordGuardAlert("Search", query || language);
+      container.innerHTML = `<div class="card"><b>Guard Notice</b><p>Searches for adult or gambling content are blocked by your accountability guard.</p></div>`;
+      return;
+    }
+
+    container.innerHTML = `<div class="card">Searching public-domain archives...</div>`;
+    const restricted = findCopyrightMatch(query);
+    let archiveError = "";
+    const [verse, archiveItems] = await Promise.all([
+      tryFetchVerse(query),
+      searchInternetArchivePublicDomain(query, language, type).catch(err => {
+        archiveError = err?.message || "Network or preview sandbox blocked external requests.";
+        return [];
+      })
+    ]);
+
+    container.innerHTML = "";
+    if (restricted) renderCopyrightCard(container, restricted);
+    if (verse) {
+      const vCard = document.createElement("div");
+      vCard.className = "card";
+      vCard.innerHTML = `<b>${verse.reference} (${verse.translation})</b><p></p>`;
+      vCard.querySelector("p").textContent = verse.text;
+      container.appendChild(vCard);
+    }
+    if (archiveError) {
+      const errCard = document.createElement("div");
+      errCard.className = "card";
+      errCard.innerHTML = `<b>Live Archive Unavailable</b><p></p>`;
+      errCard.querySelector("p").textContent = `${archiveError} Open on a real static host (GitHub Pages, Netlify, etc.) to query archive.org.`;
+      container.appendChild(errCard);
+    }
+    if (!archiveItems.length && !restricted && !verse && !archiveError) {
+      container.innerHTML = `<div class="card">No public-domain results found.</div>`;
+      return;
+    }
+    archiveItems.forEach(item => renderArchiveCard(container, item));
+  }
+
+  function renderTutorial() {
+    const body = document.getElementById("tutStepBody");
+    const prev = document.getElementById("tutPrevBtn");
+    const next = document.getElementById("tutNextBtn");
+    prev.style.visibility = tutStep === 0 ? "hidden" : "visible";
+
+    if (tutStep === 0) {
+      body.innerHTML = `<p>Welcome to <b>Bible Notes and Devotion</b>. This app pairs public-domain Bible study with a <b>discreet, always-on guard</b> against adult and gambling material.</p><div class="notice">The guard has no disable button inside the app.</div>`;
+      next.textContent = "Next";
+    } else if (tutStep === 1) {
+      body.innerHTML = `<p><b>How Accountability Works:</b> You choose an accountability partner and set a partner passphrase. Only your partner can unlock the <b>🔒 Partner</b> console to review alerts or export a report.</p><p style="font-size:12px;opacity:.8">Note: Browser-only pages cannot enforce OS/DNS blocks outside this app.</p>`;
+      next.textContent = "Next";
+    } else {
+      body.innerHTML = `
+        <p><b>Pair Your Accountability Partner</b></p>
+        <label for="tutPartnerName">Partner Name</label>
+        <input id="tutPartnerName" placeholder="e.g., Pastor / Mentor / Friend" value="${partnerCfg?.name || ""}">
+        <label for="tutPartnerEmail" style="margin-top:8px;display:block">Partner Email</label>
+        <input id="tutPartnerEmail" placeholder="partner@example.com" value="${partnerCfg?.email || ""}">
+        <label for="tutPartnerCode" style="margin-top:8px;display:block">Partner Passphrase (6+ chars)</label>
+        <input type="password" id="tutPartnerCode" placeholder="Set secret passphrase">
+        <p id="tutErr" style="font-size:12px;color:#b8324a"></p>`;
+      next.textContent = "Finish & Lock Guard";
+    }
+  }
+
+  async function completeTutorial() {
+    const name = (document.getElementById("tutPartnerName")?.value || "").trim();
+    const email = (document.getElementById("tutPartnerEmail")?.value || "").trim();
+    const code = document.getElementById("tutPartnerCode")?.value || "";
+    const err = document.getElementById("tutErr");
+    if (!name || code.length < 6) {
+      if (err) err.textContent = "Enter your partner's name and a passphrase of at least 6 characters.";
+      return;
+    }
+    const salt = crypto.randomUUID();
+    const hash = await sha256Hex(`${salt}:${code}`);
+    partnerCfg = { name, email, salt, hash, onboarded: true };
+    safeSet(PARTNER_KEY, partnerCfg);
+    partnerUnlocked = false;
+    document.getElementById("tutorialModal").classList.remove("open");
+  }
+
+  function openPartnerModal() {
+    partnerUnlocked = false;
+    document.getElementById("partnerLockedView").style.display = "block";
+    document.getElementById("partnerUnlockedView").style.display = "none";
+    document.getElementById("partnerUnlockInput").value = "";
+    document.getElementById("partnerMsg").textContent = partnerCfg
+      ? `Paired with ${partnerCfg.name}.`
+      : "No partner set yet--complete the tutorial or set one after unlocking.";
+    document.getElementById("partnerModal").classList.add("open");
+  }
+
+  function renderPartnerConsole() {
+    document.getElementById("partnerLockedView").style.display = "none";
+    document.getElementById("partnerUnlockedView").style.display = "block";
+    document.getElementById("partnerNameDisplay").textContent = partnerCfg?.name || "Not set";
+    document.getElementById("partnerEmailInput").value = partnerCfg?.email || "";
+    const logEl = document.getElementById("guardLogList");
+    logEl.innerHTML = guardLogs.length
+      ? guardLogs.map(l => `<div>• ${l.at} [${l.context}]</div>`).join("")
+      : "No alerts recorded.";
+  }
+
+  document.getElementById("tutPrevBtn").addEventListener("click", () => { tutStep = Math.max(0, tutStep - 1); renderTutorial(); });
+  document.getElementById("tutNextBtn").addEventListener("click", () => {
+    if (tutStep < 2) { tutStep += 1; renderTutorial(); } else completeTutorial();
+  });
+  document.getElementById("replayTutorialBtn").addEventListener("click", () => {
+    tutStep = 0;
+    renderTutorial();
+    document.getElementById("tutorialModal").classList.add("open");
+  });
+
+  document.getElementById("openPartnerBtn").addEventListener("click", openPartnerModal);
+  document.getElementById("closePartnerBtn").addEventListener("click", () => document.getElementById("partnerModal").classList.remove("open"));
+  document.getElementById("lockPartnerBtn").addEventListener("click", openPartnerModal);
+
+  document.getElementById("partnerUnlockBtn").addEventListener("click", async () => {
+    const code = document.getElementById("partnerUnlockInput").value || "";
+    if (!partnerCfg?.hash) {
+      if (code.length < 6) {
+        document.getElementById("partnerMsg").textContent = "Set a 6+ character passphrase first.";
+        return;
+      }
+      const salt = crypto.randomUUID();
+      partnerCfg = { name: "Partner", email: "", salt, hash: await sha256Hex(`${salt}:${code}`), onboarded: true };
+      safeSet(PARTNER_KEY, partnerCfg);
+      partnerUnlocked = true;
+      renderPartnerConsole();
+      return;
+    }
+    const candidate = await sha256Hex(`${partnerCfg.salt}:${code}`);
+    if (candidate === partnerCfg.hash) {
+      partnerUnlocked = true;
+      renderPartnerConsole();
+    } else {
+      document.getElementById("partnerMsg").textContent = "Incorrect partner passphrase.";
+    }
+  });
+
+  document.getElementById("savePartnerSettingsBtn").addEventListener("click", async () => {
+    if (!partnerUnlocked || !partnerCfg) return;
+    partnerCfg.email = (document.getElementById("partnerEmailInput").value || "").trim();
+    const newCode = document.getElementById("newPartnerCodeInput").value || "";
+    if (newCode.length >= 6) {
+      partnerCfg.salt = crypto.randomUUID();
+      partnerCfg.hash = await sha256Hex(`${partnerCfg.salt}:${newCode}`);
+      document.getElementById("newPartnerCodeInput").value = "";
+    }
+    safeSet(PARTNER_KEY, partnerCfg);
+    alert("Partner settings updated.");
+  });
+
+  document.getElementById("exportReportBtn").addEventListener("click", () => {
+    if (!partnerUnlocked) return;
+    const lines = [
+      "Bible Notes and Devotion - Accountability Report",
+      `Generated: ${new Date().toLocaleString()}`,
+      `Partner: ${partnerCfg?.name || "Unset"} <${partnerCfg?.email || "none"}>`,
+      "Guard Status: ALWAYS ON",
+      "",
+      ...guardLogs.map(l => `${l.at} | ${l.context} | ${l.summary}`)
+    ];
+    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement("a"), { href: url, download: "accountability-report.txt" });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  document.addEventListener("click", e => {
+    const pageBtn = e.target.closest("[data-page]");
+    if (pageBtn) return showPage(pageBtn.dataset.page);
+    const openBtn = e.target.closest("[data-open]");
+    if (openBtn) return openReader(openBtn.dataset.open);
+    const floatBtn = e.target.closest("[data-float]");
+    if (floatBtn) return document.getElementById(floatBtn.dataset.float).classList.toggle("open");
+    const closeFloat = e.target.closest("[data-close-float]");
+    if (closeFloat) return document.getElementById(closeFloat.dataset.closeFloat).classList.remove("open");
+    const scholarBtn = e.target.closest("[data-scholar]");
+    if (scholarBtn) document.getElementById("scholarOutput").textContent = scholarBtn.dataset.scholar;
+  });
+
+  document.getElementById("saveNoteBtn").addEventListener("click", () => {
+    const el = document.getElementById("noteText");
+    addNote(el.value, document.getElementById("linkBook").value);
+    el.value = "";
+  });
+  document.getElementById("saveReaderNoteBtn").addEventListener("click", () => {
+    const el = document.getElementById("readerNoteInput");
+    addNote(el.value, document.getElementById("readerTitle").textContent.replace("📖 Reader - ", ""));
+    el.value = "";
+  });
+  document.getElementById("saveFloatNoteBtn").addEventListener("click", () => {
+    const el = document.getElementById("floatNoteInput");
+    addNote(el.value, "John 1:1 (Floating Note)");
+    el.value = "";
+    document.getElementById("fNote").classList.remove("open");
+  });
+
+  const scheduleSearch = () => { clearTimeout(searchTimer); searchTimer = setTimeout(runPublicDomainSearch, 350); };
+  document.getElementById("searchStore").addEventListener("input", scheduleSearch);
+  document.getElementById("filterLang").addEventListener("input", scheduleSearch);
+  document.getElementById("filterType").addEventListener("change", scheduleSearch);
+
+  document.getElementById("themeSelect").addEventListener("change", e => {
+    document.body.className = e.target.value;
+    safeSet(THEME_KEY, e.target.value);
+  });
+  document.getElementById("noteDesign").addEventListener("change", e => {
+    const colors = { simple: "#fff", parchment: "#f3e9d2", pink: "#ffe6f0", anime: "#e6f7ff" };
+    document.getElementById("notePaper").style.background = colors[e.target.value] || "#fff";
+  });
+
+  const savedTheme = safeGet(THEME_KEY, "");
+  if (savedTheme) {
+    document.body.className = savedTheme;
+    document.getElementById("themeSelect").value = savedTheme;
+  }
+
+  renderShelfBibles();
+  renderNotes();
+  loadCopyrightRegistry().then(runPublicDomainSearch);
+
+  if (!partnerCfg?.onboarded) {
+    tutStep = 0;
+    renderTutorial();
+    document.getElementById("tutorialModal").classList.add("open");
+  }
+})();
+</script>
+</body>
+</html>
+<style>/* Container holding the books and the wooden shelf */
+.shelf {
+  display: flex;
+  gap: 14px;
+  padding: 10px 18px 2px;
+  overflow-x: auto;
+  align-items: flex-end;
+  min-height: 155px;
+  background: rgba(42, 26, 10, 0.05); /* Subtle ambient shadow behind books */
+  border-radius: 6px 6px 0 0;
+  scrollbar-width: thin;
+}
+
+/* Scrollbar styling so it doesn't break the shelf aesthetic */
+.shelf::-webkit-scrollbar {
+  height: 6px;
+}
+.shelf::-webkit-scrollbar-thumb {
+  background: rgba(107, 66, 38, 0.4);
+  border-radius: 3px;
+}
+
+/* The Rich Carved Wooden Shelf Structure */
+.wood {
+  position: relative;
+  height: 20px;
+  /* Multi-layered wood grain texture with natural warm tone gradations */
+  background: 
+    linear-gradient(to bottom, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 20%),
+    linear-gradient(to right, rgba(0,0,0,0.15) 0%, rgba(255,255,255,0.05) 50%, rgba(0,0,0,0.15) 100%),
+    linear-gradient(to bottom, #9d683a 0%, #6d4220 25%, #4e2b12 75%, #341a08 100%);
+  margin: 0 6px 18px;
+  border-radius: 3px 3px 6px 6px;
+  
+  /* Beveled edge & shadow illusion */
+  border-top: 2px solid #b8854c;
+  border-bottom: 2px solid #221004;
+  
+  /* Deep structural shelf shadows */
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    0 4px 10px rgba(0, 0, 0, 0.35),
+    0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Subtle shelf front lip/shadow accent */
+.wood::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Books on the shelf - authentic spine/3D look */
+.book {
+  width: 80px;
+  height: 142px;
+  border-radius: 3px 7px 7px 3px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 12px 6px;
+  color: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  
+  /* Spine shadow & beveling */
+  background-image: linear-gradient(to right, 
+    rgba(255,255,255,0.18) 0%, 
+    rgba(255,255,255,0.22) 6%, 
+    rgba(0,0,0,0.15) 12%, 
+    rgba(255,255,255,0.05) 20%, 
+    rgba(255,255,255,0) 80%, 
+    rgba(0,0,0,0.25) 98%, 
+    rgba(0,0,0,0.4) 100%
+  );
+  box-shadow: 
+    3px 2px 6px rgba(0,0,0,0.4),
+    inset 1px 1px 0 rgba(255,255,255,0.2);
+  border: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.book:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 
+    4px 6px 12px rgba(0,0,0,0.45),
+    inset 1px 1px 0 rgba(255,255,255,0.3);
+}
+
+/* Book decorative gold spine bands */
+.book::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 3px;
+  width: 1px;
+  background: rgba(212, 160, 23, 0.45);
+  box-shadow: 1px 0 0 rgba(255,255,255,0.1);
+}
+
+/* Book text typography on spine */
+.book b {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-weight: bold;
+  line-height: 1.25;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.book small {
+  font-size: 9px;
+  opacity: 0.88;
+  font-style: italic;
+  display: block;
+  margin-top: 2px;
+}
+</style><script>(() => {
+  const DOWNLOADS_KEY = "bnd_downloaded_ids";
+  const COPYRIGHT_URL = "copyrighted.json";
+
+  // Fallback registry if copyrighted.json isn't present yet
+  const fallbackCopyrighted = [
+    {
+      match: ["niv", "new international version"],
+      title: "NIV Bible",
+      lang: "English",
+      permissionEmail: "permissions@zondervan.com",
+      buyUrl: "https://www.biblica.com/bible/niv"
+    },
+    {
+      match: ["esv", "english standard version"],
+      title: "ESV Study Bible",
+      lang: "English",
+      permissionEmail: "permissions@crossway.org",
+      buyUrl: "https://www.crossway.org/"
+    }
+  ];
+
+  let copyrightedRegistry = fallbackCopyrighted;
+  let downloadedIds = new Set(JSON.parse(localStorage.getItem(DOWNLOADS_KEY) || "[]"));
+  let searchTimer = null;
+
+  async function loadCopyrightRegistry() {
+    try {
+      const res = await fetch(COPYRIGHT_URL, { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data) && data.length) {
+        copyrightedRegistry = data;
+      }
+    } catch {
+      // Keep fallbackCopyrighted when running standalone or offline
+    }
+  }
+
+  function findCopyrightMatch(query) {
+    const q = (query || "").trim().toLowerCase();
+    if (!q) return null;
+    return (
+      copyrightedRegistry.find(entry =>
+        (entry.match || []).some(alias => q.includes(alias.toLowerCase()) || alias.toLowerCase().includes(q))
+      ) || null
+    );
+  }
+
+  function buildPermissionMailto(item) {
+    const to = encodeURIComponent(item.permissionEmail || "");
+    const subject = encodeURIComponent(`Permission Request: ${item.title}`);
+    const body = encodeURIComponent(
+      `Hello Permissions Team,\n\nI would like to request permission to use "${item.title}" (${item.lang || "various"}) for personal study in Bible Notes and Devotion.\n\nThank you.`
+    );
+    return `mailto:${to}?subject=${subject}&body=${body}`;
+  }
+
+  function normalizeField(val, fallback = "") {
+    if (Array.isArray(val)) return val.join(", ");
+    return val || fallback;
+  }
+
+  async function searchInternetArchivePublicDomain(query, language = "") {
+    const cleaned = (query || "bible").replace(/"/g, "").trim() || "bible";
+    const parts = [`(${cleaned})`];
+
+    if (language.trim()) {
+      parts.push(`language:("${language.trim().replace(/"/g, "")}")`);
+    }
+
+    parts.push("mediatype:(texts)");
+    parts.push("licenseurl:(*publicdomain* OR *pdm* OR *cc0*)");
+
+    const params = new URLSearchParams({
+      q: parts.join(" AND "),
+      fl: "identifier,title,creator,date,language,licenseurl",
+      rows: "15",
+      page: "1",
+      output: "json"
+    });
+
+    const res = await fetch(`https://archive.org/advancedsearch.php?${params.toString()}`);
+    if (!res.ok) throw new Error(`Archive search failed (${res.status})`);
+
+    const data = await res.json();
+    const docs = data?.response?.docs || [];
+
+    return docs.map(doc => ({
+      id: doc.identifier,
+      title: normalizeField(doc.title, doc.identifier),
+      creator: normalizeField(doc.creator, "Public Domain"),
+      year: normalizeField(doc.date, ""),
+      lang: normalizeField(doc.language, ""),
+      status: "public",
+      detailsUrl: `https://archive.org/details/${encodeURIComponent(doc.identifier)}`,
+      downloadUrl: `https://archive.org/download/${encodeURIComponent(doc.identifier)}`
+    }));
+  }
+
+  async function tryFetchVerse(query) {
+    const passage = (query || "").trim();
+    if (!passage) return null;
+    try {
+      const res = await fetch(`https://bible-api.com/${encodeURIComponent(passage)}?translation=web`);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!data?.text) return null;
+      return {
+        reference: data.reference,
+        translation: data.translation_name || "WEB",
+        text: data.text.trim()
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function markDownloaded(id) {
+    downloadedIds.add(id);
+    localStorage.setItem(DOWNLOADS_KEY, JSON.stringify([...downloadedIds]));
+  }
+
+  function renderCopyrightCard(container, item) {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.style.border = "2px solid #ffcc00";
+
+    const title = document.createElement("b");
+    title.textContent = `${item.title} • Copyrighted`;
+
+    const meta = document.createElement("div");
+    const small = document.createElement("small");
+    small.textContent = `Language: ${item.lang || "Restricted"} • Permission required`;
+    meta.appendChild(small);
+
+    const mail = document.createElement("a");
+    mail.href = buildPermissionMailto(item);
+    mail.textContent = "Send Email for Permission";
+    mail.style.cssText =
+      "display:block;text-align:center;background:#333;color:#fff;padding:10px;border-radius:10px;text-decoration:none;margin-top:8px";
+
+    card.append(title, meta, mail);
+
+    if (item.buyUrl) {
+      const buy = document.createElement("a");
+      buy.href = item.buyUrl;
+      buy.target = "_blank";
+      buy.rel = "noopener noreferrer";
+      buy.textContent = "Buy Official Copy";
+      buy.style.cssText =
+        "display:block;text-align:center;padding:8px;border:1px solid #ccc;border-radius:10px;text-decoration:none;color:inherit;margin-top:6px";
+      card.appendChild(buy);
+    }
+
+    container.appendChild(card);
+  }
+
+  function renderArchiveCard(container, item) {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("b");
+    title.textContent = `${item.title} • Public Domain`;
+
+    const meta = document.createElement("div");
+    const small = document.createElement("small");
+    const details = [item.creator, item.year, item.lang].filter(Boolean).join(" • ");
+    small.textContent = details || "Public Domain Resource";
+    meta.appendChild(small);
+
+    const dl = document.createElement("a");
+    dl.href = item.downloadUrl;
+    dl.target = "_blank";
+    dl.rel = "noopener noreferrer";
+    dl.className = "btn";
+    dl.style.cssText = "display:block;text-align:center;text-decoration:none";
+    dl.textContent = downloadedIds.has(item.id) ? "Download (Saved)" : "Download";
+    dl.addEventListener("click", () => {
+      markDownloaded(item.id);
+      dl.textContent = "Download (Saved)";
+    });
+
+    const view = document.createElement("a");
+    view.href = item.detailsUrl;
+    view.target = "_blank";
+    view.rel = "noopener noreferrer";
+    view.textContent = "View Archive Record";
+    view.style.cssText =
+      "display:block;text-align:center;padding:8px;border:1px solid #ccc;border-radius:10px;text-decoration:none;color:inherit;margin-top:6px";
+
+    card.append(title, meta, dl, view);
+    container.appendChild(card);
+  }
+
+  async function runPublicDomainSearch() {
+    const container = document.getElementById("storeList");
+    if (!container) return;
+
+    const query = (document.getElementById("searchStore")?.value || "").trim();
+    const language = (document.getElementById("filterLang")?.value || "").trim();
+
+    container.innerHTML = `<div class="card">Searching public-domain archives...</div>`;
+
+    const restricted = findCopyrightMatch(query);
+    const [verse, archiveItems] = await Promise.all([
+      tryFetchVerse(query),
+      searchInternetArchivePublicDomain(query || "bible", language).catch(() =>
+</script>
