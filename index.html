@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bible Notes and Devotion</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="classy">
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="logo-wrap">
+    <div class="bible-icon" aria-label="Bible Notes and Devotion icon">📖</div>
+    <div class="logo-text">
+      <h1>Bible Notes and Devotion</h1>
+      <p>Library • Notebook • Offline</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <input id="searchLibrary" type="search" placeholder="Search library..." oninput="filterLibrary()">
+    <select id="themeSelect" onchange="setTheme(this.value)" title="Choose theme">
+      <option value="classy">Classy</option>
+      <option value="anime">Anime</option>
+      <option value="pink">Pinkish / Girly</option>
+      <option value="dark">Dark Night</option>
+    </select>
+  </div>
+</header>
+
+<!-- ============ TOP TABS ============ -->
+<nav class="tabs">
+  <button class="tab active" id="t-home" onclick="showPage('home')">🏠 Home Shelf</button>
+  <button class="tab" id="t-bookstore" onclick="showPage('bookstore')">🛒 Bookstore</button>
+  <button class="tab" id="t-notebook" onclick="showPage('notebook')">📓 Notebook</button>
+  <button class="tab" id="t-reader" onclick="showPage('reader')">📖 Reader</button>
+  <button class="tab" id="t-scholar" onclick="showPage('scholar')">🎓 Scholar</button>
+</nav>
+
+<main>
+
+<!-- ============ PAGE: HOME - WOODEN BOOKSHELF ============ -->
+<section id="page-home" class="page">
+  <div class="card devotion-card">
+    <span class="card-label">✨ DAILY DEVOTION</span>
+    <p class="verse-text">"In the beginning was the Word, and the Word was with God, and the Word was God."</p>
+    <p class="verse-ref">— John 1:1</p>
+    <button class="btn btn-green" onclick="showPage('notebook')">📓 Write a Devotion Note</button>
+  </div>
+
+  <div class="shelf-head"><h2>MY BIBLES</h2><span class="shelf-count">3 books</span></div>
+  <div class="shelf">
+    <article class="book" data-title="KJV Bible" onclick="openReader('KJV - John 1:1')">
+      <div class="book-cover cover-black"><span class="book-top">HOLY BIBLE</span><span class="book-title">KJV</span><span class="book-sub">English</span><span class="book-badge">✅ Offline</span></div>
+      <p class="book-meta">KJV • 100% Read</p>
+    </article>
+    <article class="book" data-title="Ang Biblia 1905" onclick="openReader('Ang Biblia 1905')">
+      <div class="book-cover cover-red"><span class="book-top">ANG BIBLIA</span><span class="book-title">1905</span><span class="book-sub">Tagalog</span><span class="book-badge">✅ Offline</span></div>
+      <p class="book-meta">Tagalog • 45% Read</p>
+    </article>
+    <article class="book" data-title="WEB Bible" onclick="openReader('WEB Bible')">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bible Notes and Devotion</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="classy">
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="logo-wrap">
+    <div class="bible-icon" aria-label="Bible Notes and Devotion icon">📖</div>
+    <div class="logo-text">
+      <h1>Bible Notes and Devotion</h1>
+      <p>Library • Notebook • Offline</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <input id="searchLibrary" type="search" placeholder="Search library..." oninput="filterLibrary()">
+    <select id="themeSelect" onchange="setTheme(this.value)" title="Choose theme">
+      <option value="classy">Classy</option>
+      <option value="anime">Anime</option>
+      <option value="pink">Pinkish / Girly</option>
+      <option value="dark">Dark Night</option>
+    </select>
+  </div>
+</header>
+
+<!-- ============ TOP TABS ============ -->
+<nav class="tabs">
+  <button class="tab active" id="t-home" onclick="showPage('home')">🏠 Home Shelf</button>
+  <button class="tab" id="t-bookstore" onclick="showPage('bookstore')">🛒 Bookstore</button>
+  <button class="tab" id="t-notebook" onclick="showPage('notebook')">📓 Notebook</button>
+  <button class="tab" id="t-reader" onclick="showPage('reader')">📖 Reader</button>
+  <button class="tab" id="t-scholar" onclick="showPage('scholar')">🎓 Scholar</button>
+</nav>
+
+<main>
+
+<!-- ============ PAGE: HOME - WOODEN BOOKSHELF ============ -->
+<section id="page-home" class="page">
+  <div class="card devotion-card">
+    <span class="card-label">✨ DAILY DEVOTION</span>
+    <p class="verse-text">"In the beginning was the Word, and the Word was with God, and the Word was God."</p>
+    <p class="verse-ref">— John 1:1</p>
+    <button class="btn btn-green" onclick="showPage('notebook')">📓 Write a Devotion Note</button>
+  </div>
+
+  <div class="shelf-head"><h2>MY BIBLES</h2><span class="shelf-count">3 books</span></div>
+  <div class="shelf">
+    <article class="book" data-title="KJV Bible" onclick="openReader('KJV - John 1:1')">
+      <div class="book-cover cover-black"><span class="book-top">HOLY BIBLE</span><span class="book-title">KJV</span><span class="book-sub">English</span><span class="book-badge">✅ Offline</span></div>
+      <p class="book-meta">KJV • 100% Read</p>
+    </article>
+    <article class="book" data-title="Ang Biblia 1905" onclick="openReader('Ang Biblia 1905')">
+      <div class="book-cover cover-red"><span class="book-top">ANG BIBLIA</span><span class="book-title">1905</span><span class="book-sub">Tagalog</span><span class="book-badge">✅ Offline</span></div>
+      <p class="book-meta">Tagalog • 45% Read</p>
+    </article>
+    <article class="book" data-title="WEB Bible" onclick="openReader('WEB Bible')">
+      <!-- ============ PAGE: NOTEBOOK ============ -->
+<section id="page-notebook" class="page" style="display:none">
+  <div class="card">
+    <h2>📓 My Notebook</h2>
+    <label for="noteDesign">Notebook Design:</label>
+    <select id="noteDesign" onchange="changeNoteDesign(this.value)">
+      <option value="simple">Simple - White</option>
+      <option value="parchment">Parchment - Old</option>
+      <option value="pink">Pinkish / Girly</option>
+      <option value="anime">Anime - Sakura</option>
+    </select>
+    <div id="notePaper" class="note-paper simple">
+      <label for="linkBook">Link this note to:</label>
+      <select id="linkBook"></select>
+      <textarea id="noteText" placeholder="Write your note here... It will stay linked to the book above."></textarea>
+      <button class="btn" onclick="saveNote()">Save Note & Link</button>
+    </div>
+  </div>
+  <div id="notesList"></div>
+</section>
+
+<!-- ============ PAGE: READER ============ -->
+<section id="page-reader" class="page" style="display:none">
+  <div class="card">
+    <h2 id="readerTitle">📖 Reader - John 1:1</h2>
+    <p class="muted">Laptop: Split Screen • Phone: Use Floating Bubbles below</p>
+  </div>
+  <div class="split">
+    <article class="window"><div class="window-header"><span>📖 KJV - John 1:1</span><button class="close-btn">✕</button></div><p>In the beginning was the Word, and the Word was with God, and the Word was God.</p><span class="tag" onclick="showPage('scholar')">🔍 Logos G3056</span><span class="tag tag-pink" onclick="showPage('notebook')">📓 My Note</span></article>
+    <article class="window"><div class="window-header"><span>⭐ NIV System - John 1:1</span><button class="close-btn">✕</button></div><p>In the beginning was the Word, and the Word was with God, and the Word was God.</p><p class="muted small">System Bible - Compare with KJV</p></article>
+    <article class="window"><div class="window-header"><span>📚 Lexicon + Manuscript</span><button class="close-btn">✕</button></div><p><b>Logos (G3056)</b> - λόγος - Word, Reason, Speech</p><p>Codex Sinaiticus: Same word λόγος in John 1:1. No variant.</p></article>
+    <article class="window window-note"><div class="window-header"><span>📓 Linked Notebook</span><button class="close-btn">✕</button></div><textarea>Logos means Word - Jesus is the Word. Linked to John 1:1</textarea><button class="btn btn-pink" onclick="showPage('notebook')">Open Full Notebook</button></article>
+  </div>
+</section>
+
+<!-- ============ PAGE: SCHOLAR ============ -->
+<section id="page-scholar" class="page" style="display:none">
+  <div class="card">
+    <h2>🎓 Scholar Mode</h2>
+    <p class="muted">Hermeneutics & Theology - Same verse, deeper tools.</p>
+    <div class="chip-row">
+      <button class="btn btn-auto" onclick="alert('Interlinear: Ἐν ἀρχῇ ἦν ὁ λόγος')">Interlinear Greek</button>
+      <button class="btn btn-auto btn-blue" onclick="alert('Lexicon: Logos G3056')">Lexicon</button>
+      <button class="btn btn-auto btn-gold" onclick="alert('Manuscript: Sinaiticus vs Vaticanus')">Manuscripts</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Hermeneutics - John 1:1</h3>
+    <p><b>Author:</b> John • <b>Audience:</b> 1st-century Jews & Greeks • <b>Genre:</b> Gospel</p>
+    <p><b>Context:</b> Logos was understood by Jews as God's Word in creation (Gen 1) and by Greeks as divine Reason (Philo). John connects both.</p>
+    <p><b>Jewish Study:</b> Link to Targum, Philo, Dead Sea Scrolls.</p>
+  </div>
+  <div class="card">
+    <h3>Theology Hub</h3>
+    <p>Systematic: God • Christ • Spirit • Church • End Times<br>Historical: Church Fathers • Reformers • Modern<br>Jewish: Torah • Talmud • Midrash • Second Temple</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FLOATING WINDOWS - PHONE ONLY ============ -->
+<button class="float-bubble bubble-note" onclick="toggleFloat('fNote')" aria-label="Open notebook">📓</button>
+<button class="float-bubble bubble-lex" onclick="toggleFloat('fLex')" aria-label="Open lexicon">🔍</button>
+<button class="float-bubble bubble-com" onclick="toggleFloat('fCom')" aria-label="Open commentary">💬</button>
+
+<div class="float-window" id="fNote">
+  <div class="window-header"><span>📓 Notebook - Linked to John 1:1</span><button class="close-btn" onclick="toggleFloat('fNote')">— Minimize</button></div>
+  <textarea>Logos means Word</textarea>
+  <p class="small muted">Linked to: John 1:1 KJV • NIV • G3056 • Matthew Henry</p>
+  <button class="btn btn-pink" onclick="toggleFloat('fNote')">Save & Minimize</button>
+</div>
+<div class="float-window" id="fLex">
+  <div class="window-header"><span>🔍 Logos G3056</span><button class="close-btn" onclick="toggleFloat('fLex')">— Minimize</button></div>
+  <p>Greek: λόγος - Word, Reason, Speech. Used 330x in NT.</p>
+  <button class="btn" onclick="toggleFloat('fLex')">Minimize</button>
+</div>
+<div class="float-window" id="fCom">
+  <div class="window-header"><span>💬 Matthew Henry - John 1:1</span><button class="close-btn" onclick="toggleFloat('fCom')">— Minimize</button></div>
+  <p>Christ is the eternal Word, who was with God before creation.</p>
+  <button class="btn" onclick="toggleFloat('fCom')">Minimize</button>
+</div>
+
+<!-- ============ BOTTOM BAR ============ -->
+<nav class="bottom">
+  <div onclick="showPage('home')">🏠<br>Home</div>
+  <div onclick="showPage('bookstore')">🛒<br>Bookstore</div>
+  <div onclick="showPage('notebook')">📓<br>Notebook</div>
+  <div onclick="showPage('reader')">📖<br>Reader</div>
+  <div onclick="showPage('scholar')">🎓<br>Scholar</div>
+</nav>
+
+<script src="app.js"></script>
+</body>
+    </html>
