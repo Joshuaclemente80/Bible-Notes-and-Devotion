@@ -1,0 +1,319 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><style>/* ============================================================
+   BIBLE NOTES AND DEVOTION - style.css PART 1
+   ============================================================ */
+
+/* ---------- 1. VARIABLES + THEMES ---------- */
+:root{
+  --bg:#f3e9d2;
+  --card:#ffffff;
+  --text:#2a1a0a;
+  --muted:#888888;
+  --accent:#6b4226;
+  --accent-2:#b8860b;
+  --pink:#d94f6a;
+  --blue:#2a4a6b;
+  --gold:#d4a017;
+  --border:#e5dcc8;
+  --shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+body{
+  margin:0;
+  font-family:Georgia, serif;
+  background:var(--bg);
+  color:var(--text);
+  padding-bottom:80px;
+}
+
+body.classy{ --bg:#f3e9d2; --card:#ffffff; --text:#2a1a0a; --accent:#6b4226; }
+body.anime{ --bg:#e6f7ff; --card:#ffffff; --text:#2b2b2b; --accent:#ff8fb2; }
+body.pink{ --bg:#fff0f5; --card:#ffffff; --text:#4a2c3a; --accent:#ff69b4; }
+body.dark{ --bg:#121212; --card:#1e1e1e; --text:#ffffff; --accent:#4a90e2; --border:#333; }
+
+/* ---------- 2. TOP BAR ---------- */
+.topbar{
+  background:#3b2a1a;
+  color:#f5e6b8;
+  padding:12px 14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  position:sticky;
+  top:0;
+  z-index:60;
+  flex-wrap:wrap;
+}
+.logo-wrap{ display:flex; align-items:center; gap:10px; flex:1; min-width:220px; }
+.bible-icon{
+  width:46px; height:46px;
+  background:#6b4226;
+  border-radius:7px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:26px;
+  border:2px solid var(--gold);
+  flex-shrink:0;
+}
+.logo-text h1{ margin:0; font-size:17px; line-height:1; }
+.logo-text p{ margin:2px 0 0; font-size:11px; opacity:.8; }
+.top-actions{ display:flex; gap:8px; flex:1; min-width:220px; }
+.top-actions input{ flex:1; }
+.top-actions select{ width:120px; }
+
+/* ---------- 3. TABS ---------- */
+.tabs{
+  display:flex; gap:8px;
+  padding:10px 14px;
+  overflow-x:auto;
+  background:#fff8e7;
+  position:sticky;
+  top:70px;
+  z-index:50;
+}
+body.dark .tabs{ background:#1e1e1e; }
+.tab{
+  padding:8px 14px;
+  border:none;
+  border-radius:20px;
+  background:#eee;
+  white-space:nowrap;
+  cursor:pointer;
+  font-size:13px;
+  color:#333;
+}
+.tab.active{ background:var(--accent); color:white; }
+
+/* ---------- 4. CARDS / BUTTONS / INPUTS ---------- */
+.card{
+  background:var(--card);
+  border-radius:14px;
+  padding:14px;
+  margin:10px 16px;
+  box-shadow:var(--shadow);
+}
+.card-label{ font-size:11px; letter-spacing:1px; font-weight:bold; opacity:.7; }
+.verse-text{ font-size:16px; line-height:1.5; margin:8px 0 4px; }
+.verse-ref{ font-size:13px; opacity:.7; margin:0 0 8px; }
+.muted{ color:var(--muted); }
+.small{ font-size:12px; }
+.btn{
+  width:100%;
+  padding:11px;
+  border:none;
+  border-radius:10px;
+  background:var(--accent);
+  color:white;
+  font-weight:bold;
+  margin-top:8px;
+  cursor:pointer;
+}
+.btn-pink{ background:var(--pink); }
+.btn-green{ background:#1a6b4a; }
+.btn-blue{ background:var(--blue); }
+.btn-gold{ background:var(--accent-2); }
+.btn-auto{ width:auto; padding:8px 14px; }
+.chip-row{ display:flex; gap:8px; flex-wrap:wrap; }
+
+input, select, textarea{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  font-family:inherit;
+  background:white;
+  color:#222;
+  box-sizing:border-box;
+}
+body.dark input, body.dark select, body.dark textarea{ background:#2a2a2a; color:white; border-color:#444; }
+textarea{ height:90px; resize:vertical; }
+
+/* ---------- 5. BOOKSHELF ---------- */
+.shelf-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 16px 4px;
+}
+.shelf-head h2{ margin:0; font-size:14px; letter-spacing:1px; }
+.shelf-count{ font-size:12px; opacity:.6; }
+.shelf{
+  display:flex;
+  gap:14px;
+  padding:10px 16px 0;
+  overflow-x:auto;
+  align-items:flex-end;
+  min-height:170px;
+  scrollbar-width:none;
+}
+.shelf::-webkit-scrollbar{ display:none; }
+.wood{
+  height:14px;
+  background:linear-gradient(#8b5a2b, #5d3a1a);
+  margin:0 8px 14px;
+  border-radius:4px;
+  box-shadow:0 4px 8px rgba(0,0,0,.3);
+}
+/* ---------- 6. BOOKS ON SHELF ---------- */
+.book{
+  flex-shrink:0;
+  width:82px;
+  cursor:pointer;
+  text-align:center;
+}
+.book-cover{
+  width:82px;
+  height:128px;
+  border-radius:4px 8px 8px 4px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:4px;
+  padding:8px 4px;
+  color:white;
+  box-shadow:3px 3px 0 rgba(0,0,0,.2), inset -3px 0 0 rgba(0,0,0,.25);
+  position:relative;
+}
+.book-top{ font-size:9px; letter-spacing:1px; opacity:.9; }
+.book-title{ font-size:15px; font-weight:bold; line-height:1.1; }
+.book-sub{ font-size:10px; opacity:.9; }
+.book-badge{
+  font-size:9px;
+  background:rgba(255,255,255,.25);
+  padding:2px 6px;
+  border-radius:10px;
+  margin-top:4px;
+}
+.book-meta{ font-size:11px; opacity:.7; margin:6px 0 0; }
+
+.cover-black{ background:linear-gradient(90deg,#1a1a1a,#3a3a3a); height:140px; }
+.cover-red{ background:linear-gradient(90deg,#7a1f1f,#a52a2a); height:128px; }
+.cover-purple{ background:linear-gradient(90deg,#4a2a6b,#6a4a9a); height:134px; }
+.cover-green{ background:linear-gradient(90deg,#0f3d2e,#1a6b4a); }
+.cover-blue{ background:linear-gradient(90deg,#2a4a6b,#3a6a9a); height:120px; }
+.cover-tan{ background:linear-gradient(90deg,#8b7a4a,#b8a86a); color:#2a2a2a; height:138px; }
+.cover-brown{ background:linear-gradient(90deg,#5a3a1a,#7a4a2a); height:124px; }
+.cover-system{ height:148px; border:2px solid var(--gold); }
+
+/* ---------- 7. NOTEBOOK ---------- */
+.notebook-book{ width:92px; }
+.notebook-cover{
+  width:92px; height:140px;
+  background:#ffffff;
+  background-image:repeating-linear-gradient(#fff 0 22px, #cce 22px 23px);
+  border-left:6px solid var(--pink);
+  border-radius:4px 10px 10px 4px;
+  display:flex; flex-direction:column;
+  justify-content:center; align-items:center;
+  gap:6px;
+  padding:8px 4px;
+  color:#333;
+  box-shadow:3px 3px 0 rgba(0,0,0,.2);
+}
+.notebook-label{
+  background:var(--pink);
+  color:white;
+  padding:4px 6px;
+  border-radius:6px;
+  font-size:11px;
+  font-weight:bold;
+}
+.notebook-sub{ font-size:10px; }
+.notebook-count{ font-size:10px; opacity:.7; }
+.notebook-lines{ width:70%; height:1px; background:#ddd; }
+
+.note-paper{
+  background:white;
+  padding:12px;
+  border-radius:12px;
+  margin-top:10px;
+}
+.note-paper.simple{ background:#ffffff; font-family:Arial, sans-serif; }
+.note-paper.parchment{ background:#f3e9d2; font-family:Georgia, serif; }
+.note-paper.pink{ background:#ffe6f0; font-family:"Comic Sans MS", Arial, sans-serif; }
+.note-paper.anime{ background:#e6f7ff; font-family:Arial, sans-serif; }
+
+/* ---------- 8. READER - SPLIT SCREEN ---------- */
+.split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  padding:12px;
+}
+.window{
+  background:var(--card);
+  border-radius:14px;
+  padding:14px;
+  border-top:4px solid var(--accent-2);
+  box-shadow:var(--shadow);
+  overflow-y:auto;
+}
+.window-note{ border-top-color:var(--pink); }
+.window-header{
+  font-weight:bold;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+.tag{
+  display:inline-block;
+  background:#fff0c2;
+  padding:3px 8px;
+  border-radius:10px;
+  font-size:11px;
+  margin:2px;
+  cursor:pointer;
+  color:#333;
+}
+.tag-pink{ background:#ffd6de; }
+.tag-blue{ background:#d6e8ff; }
+
+/* ---------- 9. FLOATING WINDOWS (Phone Only) ---------- */
+.float-bubble{
+  position:fixed;
+  width:54px; height:54px;
+  border:none;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+  color:white;
+  box-shadow:0 4px 12px rgba(0,0,0,.3);
+  z-index:100;
+  cursor:grab;
+}
+.bubble-note{ background:var(--pink); right:16px; top:240px; }
+.bubble-lex{ background:var(--blue); right:16px; top:310px; }
+.bubble-com{ background:var(--accent-2); right:16px; top:380px; }
+.float-window{
+  position:fixed;
+  width:88%;
+  max-height:62%;
+  bottom:85px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--card);
+  color:var(--text);
+  border-radius:16px;
+  padding:14px;
+  box-shadow:0 8px 30px rgba(0,0,0,.35);
+  z-index:101;
+  display:none;
+  overflow-y:auto;
+}
+.float-window.open{ display:block; }
+.close-btn{
+  background:#eee;
+  border:none;
+  padding:4px 10px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+/* ---------- 10. BOTTOM BAR ---------- */
+.bottom{
+  position:fixed;
+  bottom:0; left:0; right:0;
+  background:#3b2a1a;
+  color:#f5e6b8;
+  display:flex;
+  justify-content</style>
